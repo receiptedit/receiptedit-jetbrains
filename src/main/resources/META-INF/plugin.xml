@@ -1,0 +1,96 @@
+<idea-plugin>
+    <id>com.receiptedit.jetbrains</id>
+    <name>ReceiptEdit: Invoices, Receipts and Sales Tax</name>
+    <vendor email="hello@receiptedit.com" url="https://receiptedit.com">ReceiptEdit</vendor>
+
+    <description><![CDATA[
+<p>Look up US sales tax, check invoice and receipt totals, and create invoice or receipt PDFs from JSON, right in the IDE.
+Powered by <a href="https://receiptedit.com">ReceiptEdit</a>, the free online receipt maker and invoice generator.</p>
+
+<h3>Features</h3>
+<ul>
+  <li><b>Sales tax by ZIP code.</b> The combined state and local rate for any US ZIP code, from the states' official rate files, with a breakdown by area. Free, no API key.</li>
+  <li><b>Sales tax by state.</b> The state rate and the average combined rate for any of the 50 states, with notes on groceries and lodging. Free, no API key.</li>
+  <li><b>Invoice and receipt totals.</b> Open an invoice or receipt JSON file and get the subtotal, discounts, each tax line and the total, line by line. Free, no API key, and no document is made.</li>
+  <li><b>Create a PDF from JSON.</b> Turn the JSON in the editor into an invoice or receipt PDF (or PNG) and save it to your project. Invoices, quotes, estimates, proforma invoices, credit notes, purchase orders, packing slips and receipts, in 11 label languages, plus EU e-invoices (Factur-X, ZUGFeRD, XRechnung, Peppol BIS). Needs your free API key.</li>
+  <li><b>Sample JSON.</b> Insert a sample invoice or receipt to start from.</li>
+  <li><b>The website tools.</b> Open the free <a href="https://receiptedit.com/receipt-maker">receipt maker</a> and <a href="https://receiptedit.com/invoice-generator">invoice generator</a> in your browser.</li>
+</ul>
+
+<h3>How to use</h3>
+<ul>
+  <li>Find everything under <b>Tools | ReceiptEdit</b> and in the editor's right-click menu.</li>
+  <li>To create PDFs, get a free key at <a href="https://receiptedit.com/account/developer">receiptedit.com/account/developer</a> (300 documents a month) and paste it in <b>Settings | Tools | ReceiptEdit</b>. The key is kept in the IDE password safe.</li>
+  <li>The JSON follows the <a href="https://receiptedit.com/developers">ReceiptEdit API</a>: a <code>seller</code>, <code>items</code> with <code>description</code>, <code>quantity</code> and <code>unit_price</code>, and optional <code>buyer</code>, <code>tax_rate</code>, <code>discount</code>, <code>shipping</code>, <code>notes</code> and more.</li>
+</ul>
+
+<p>The plugin sends nothing on its own. It calls receiptedit.com only when you run one of its actions.
+See the <a href="https://receiptedit.com/privacy-policy">privacy policy</a>. Questions: hello@receiptedit.com</p>
+]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationConfigurable
+                parentId="tools"
+                id="com.receiptedit.jetbrains.settings"
+                displayName="ReceiptEdit"
+                instance="com.receiptedit.jetbrains.settings.ReceiptEditConfigurable"/>
+        <notificationGroup id="ReceiptEdit" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <group id="ReceiptEdit.Menu"
+               text="ReceiptEdit"
+               description="ReceiptEdit receipt maker, invoice generator and sales tax tools"
+               popup="true"
+               icon="/icons/receiptedit.svg">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+
+            <action id="ReceiptEdit.SalesTaxByZip"
+                    class="com.receiptedit.jetbrains.actions.SalesTaxByZipAction"
+                    text="Look Up Sales Tax by ZIP Code..."
+                    description="Combined US sales tax rate for a ZIP code. Free, no API key"/>
+            <action id="ReceiptEdit.SalesTaxByState"
+                    class="com.receiptedit.jetbrains.actions.SalesTaxByStateAction"
+                    text="Look Up Sales Tax by State..."
+                    description="State and average combined sales tax for a US state. Free, no API key"/>
+            <separator/>
+            <action id="ReceiptEdit.CalculateTotals"
+                    class="com.receiptedit.jetbrains.actions.CalculateTotalsAction"
+                    text="Calculate Totals from JSON"
+                    description="Subtotal, taxes and total for the invoice or receipt JSON in the editor. Free, no API key"/>
+            <action id="ReceiptEdit.CreateDocument"
+                    class="com.receiptedit.jetbrains.actions.CreateDocumentAction"
+                    text="Create PDF from JSON..."
+                    description="Make an invoice or receipt PDF from the JSON in the editor with your free API key"/>
+            <action id="ReceiptEdit.InsertSampleInvoice"
+                    class="com.receiptedit.jetbrains.actions.InsertSampleInvoiceAction"
+                    text="Insert Sample Invoice JSON"
+                    description="Insert a sample invoice JSON, or open one as a scratch file"/>
+            <action id="ReceiptEdit.InsertSampleReceipt"
+                    class="com.receiptedit.jetbrains.actions.InsertSampleReceiptAction"
+                    text="Insert Sample Receipt JSON"
+                    description="Insert a sample receipt JSON, or open one as a scratch file"/>
+            <separator/>
+            <action id="ReceiptEdit.OpenReceiptMaker"
+                    class="com.receiptedit.jetbrains.actions.OpenReceiptMakerAction"
+                    text="Open Receipt Maker"
+                    description="Open the free online receipt maker at receiptedit.com"/>
+            <action id="ReceiptEdit.OpenInvoiceGenerator"
+                    class="com.receiptedit.jetbrains.actions.OpenInvoiceGeneratorAction"
+                    text="Open Invoice Generator"
+                    description="Open the free online invoice generator at receiptedit.com"/>
+            <action id="ReceiptEdit.OpenApiDocs"
+                    class="com.receiptedit.jetbrains.actions.OpenApiDocsAction"
+                    text="Open API Docs"
+                    description="Open the ReceiptEdit developer docs"/>
+            <separator/>
+            <action id="ReceiptEdit.Settings"
+                    class="com.receiptedit.jetbrains.actions.OpenSettingsAction"
+                    text="API Key Settings..."
+                    description="Add or remove your free ReceiptEdit API key"/>
+        </group>
+    </actions>
+</idea-plugin>
